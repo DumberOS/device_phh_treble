@@ -1,5 +1,0 @@
-<permissions>
-    <privapp-permissions package="com.dumbermini.keynavigator">
-        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
-    </privapp-permissions>
-</permissions>

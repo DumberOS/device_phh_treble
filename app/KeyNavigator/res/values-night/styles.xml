@@ -1,5 +1,0 @@
-<resources>
-    <style name="Theme.KeyNavigation" parent="android:style/Theme.Material">
-        <item name="android:windowActionModeOverlay">true</item>
-    </style>
-</resources>
