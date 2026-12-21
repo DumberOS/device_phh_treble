@@ -44,6 +44,10 @@ PRODUCT_PACKAGES += package_filter
 
 PRODUCT_PACKAGES += GmsCore GsfProxy FakeStore more_apps import_contacts
 
+# Provide offline voice input on microG. Ultra remains an optional APK.
+PRODUCT_PACKAGES += Parakeetype
+PRODUCT_PACKAGE_OVERLAYS += device/phh/treble/overlay-microg
+
 # Reserve Android Auto's privileged package without shipping Google's APK.
 PRODUCT_PACKAGES += AndroidAutoPlaceholder MicroGAndroidAutoOverlay
 PRODUCT_COPY_FILES += \

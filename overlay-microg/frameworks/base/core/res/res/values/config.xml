@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VoiceInteractionManager uses this when a user has no usable recognizer. -->
+    <string name="config_systemSpeechRecognizer" translatable="false">com.dumbermini.parakeetype</string>
+</resources>

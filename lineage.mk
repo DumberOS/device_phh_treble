@@ -25,7 +25,7 @@ PRODUCT_COPY_FILES += \
 #PRODUCT_COPY_FILES += \
 #    device/phh/treble/ims/mediatek-ims-extension-plugin.jar:system/system_ext/framework/mediatek-ims-extension-plugin.jar
 
-PRODUCT_PACKAGES += tt9
+PRODUCT_PACKAGES += DumberType
 PRODUCT_PACKAGES += DumbdroidUpdater DumbdroidPanel DumbdroidDonationLink DumbdroidAdmin DumbdroidBugreportUploader
 PRODUCT_PACKAGES += KeyNavigator
 PRODUCT_PACKAGES += TrebleDisableAutoPowerModes
