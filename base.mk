@@ -19,6 +19,11 @@ PRODUCT_COPY_FILES += \
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/phh/treble/sepolicy
 
+# MTK bootloader selects this via androidboot.init_rc for META provisioning.
+# Keep it in hw/ so normal init's non-recursive scan does not load it.
+PRODUCT_COPY_FILES += \
+    device/phh/treble/mediatek_meta/meta_init.system.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/hw/meta_init.system.rc
+
 PRODUCT_PACKAGE_OVERLAYS += \
 	device/phh/treble/overlay \
 	device/phh/treble/overlay-lineage
