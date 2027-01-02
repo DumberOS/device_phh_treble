@@ -592,6 +592,12 @@ if [ "$vndk" -le 27 ];then
     setprop persist.sys.phh.no_present_or_validate true
 fi
 
+# Vendors that set this expect SurfaceFlinger not to wait for the previous frame.
+# Android 14 no longer reads it, so a present fence that never signals freezes the display.
+if [ "$(getprop debug.sf.disable_backpressure)" = 1 ];then
+    setprop persist.sys.phh.enable_sf_hwc_backpressure false
+fi
+
 [ -d /mnt/vendor/persist ] && mount /mnt/vendor/persist /persist
 
 for f in $(find /sys -name fts_gesture_mode);do
