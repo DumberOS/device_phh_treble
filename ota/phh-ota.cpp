@@ -148,7 +148,12 @@ int main(int argc, char **argv) {
 		std::string imageName = "system_otaphh_"s + next_slot;
 
 		fprintf(stderr, "Unmapping backing image returned %s\n", imgManager->UnmapImageDevice(imageName) ? "true" : "false");
-		fprintf(stderr, "Deleting backing image returned %s\n", imgManager->DeleteBackingImage(imageName) ? "true" : "false");
+		bool deleted = imgManager->DeleteBackingImage(imageName);
+		fprintf(stderr, "Deleting backing image returned %s\n", deleted ? "true" : "false");
+		if (!deleted) {
+			writeImageError("Failed to remove the existing OTA image.");
+			return -1;
+		}
 		
 		const bool adaptivePacing = android::base::GetBoolProperty("phh.ota.adaptive_pacing", true);
 		log_kmsg(adaptivePacing ? "OTA image preparation: adaptive pacing enabled"
